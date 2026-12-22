@@ -6,27 +6,74 @@ on:
     tags:
       - 'v*'
   workflow_call:
+    inputs:
+      ref:
+        description: 'Optional commit SHA or ref to check out and deploy'
+        required: false
+        type: string
+        default: ''
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
 
 jobs:
+  verify:
+    if: github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Syntax check client & scripts JS
+        run: |
+          for f in db.js js/*.js scripts/*.js; do
+            node --check "$f"
+          done
+          if [ -f sw.js ]; then
+            node --check sw.js
+          fi
+
+      - name: Validate conference data
+        run: node scripts/validate-data.js
+
+      - name: Run unit tests
+        run: |
+          if [ -d tests ] && [ -n "$(find tests -name '*.test.*' -print -quit)" ]; then
+            node --test tests/*.test.mjs
+          else
+            echo "No unit tests found yet."
+          fi
+
   deploy:
+    needs: verify
     if: github.ref_type != 'tag'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
@@ -35,8 +82,13 @@ jobs:
         run: |
           mkdir -p _site/js _site/data
           cp index.html styles.css db.js conferences.json favicon.svg logo.svg _site/
+          for f in manifest.webmanifest 404.html robots.txt sw.js; do
+            if [ -f "$f" ]; then
+              cp "$f" _site/
+            fi
+          done
           cp -r js/* _site/js/
-          cp -r data/* _site/data/
+          cp data/curated.json _site/data/
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
@@ -50,6 +102,7 @@ jobs:
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:

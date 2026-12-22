@@ -4,28 +4,46 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Publication Scout — CS & AI Conference Tracker</title>
+        <meta http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+        <meta name="referrer" content="strict-origin-when-cross-origin">
+        <meta name="color-scheme" content="light dark">
+        <meta name="theme-color" content="#fffdf2">
+        <title>Publication Scout — CS &amp; AI Conference Tracker</title>
         <meta name="description"
-            content="Monitor, filter, and track upcoming Computer Science and AI academic conferences with quality rankings, deadlines, and submission links.">
+            content="Monitor, filter, and track upcoming Computer Science and AI academic conferences and journals with CORE/SCImago rankings, deadlines, and submission links.">
+        <meta property="og:title" content="Publication Scout — CS &amp; AI Conference Tracker">
+        <meta property="og:description"
+            content="Track upcoming Computer Science and AI conferences and journals with quality rankings, AoE deadlines, calendar export, and bookmarks.">
+        <meta property="og:type" content="website">
+        <meta name="twitter:card" content="summary">
+        <meta name="twitter:title" content="Publication Scout — CS &amp; AI Conference Tracker">
+        <meta name="twitter:description"
+            content="Track CS &amp; AI conferences and journals with CORE/SCImago rankings, deadlines, and submission links.">
+        <script src="js/theme-init.js"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link
-            href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap"
             rel="stylesheet">
-        <link rel="stylesheet" href="styles.css?v=3">
-        <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+        <link rel="stylesheet" href="styles.css?v=4">
+        <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+        <link rel="apple-touch-icon" href="logo.svg">
+        <link rel="manifest" href="manifest.webmanifest">
     </head>
 
     <body>
+        <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
+
         <!-- Comic Halftone Background -->
-        <div class="bg-grid"></div>
+        <div class="bg-grid" aria-hidden="true"></div>
 
         <!-- Header -->
         <header class="header" id="header">
             <div class="header-inner">
                 <div class="logo-group">
                     <div class="logo-icon">
-                        <img src="logo.svg" alt="Publication Scout Logo" class="logo-img">
+                        <img src="logo.svg" alt="" width="44" height="44" class="logo-img">
                     </div>
                     <div>
                         <h1 class="logo-title">PUBLICATION SCOUT!</h1>
@@ -35,21 +53,23 @@
                 <div class="header-controls">
                     <div class="header-meta">
                         <div class="live-badge" id="liveBadge">
-                            <span class="live-dot"></span>
+                            <span class="live-dot" aria-hidden="true"></span>
                             <span>Live Tracking</span>
                         </div>
                         <div class="date-badge" id="currentDate"></div>
                     </div>
                     <div class="header-actions">
                         <!-- Bookmarks Toggle -->
-                        <button class="btn-icon" id="bookmarksBtn" title="View bookmarked conferences" aria-label="View bookmarked conferences" aria-expanded="false" aria-controls="bookmarksPanel">
+                        <button type="button" class="btn-icon" id="bookmarksBtn" title="View bookmarked conferences"
+                            aria-label="View bookmarked conferences" aria-haspopup="dialog" aria-controls="bookmarksPanel">
                             <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
                                 <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
                             </svg>
-                            <span class="btn-badge" id="bookmarkCount" style="display:none">0</span>
+                            <span class="btn-badge is-hidden" id="bookmarkCount" aria-hidden="true">0</span>
                         </button>
                         <!-- Export CSV -->
-                        <button class="btn-icon" id="exportBtn" title="Export filtered results to CSV" aria-label="Export filtered results to CSV">
+                        <button type="button" class="btn-icon" id="exportBtn" title="Export filtered results to CSV"
+                            aria-label="Export filtered results to CSV">
                             <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
                                 <path fill-rule="evenodd"
                                     d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
@@ -57,12 +77,12 @@
                             </svg>
                         </button>
                         <!-- Theme Toggle -->
-                        <button class="btn-icon btn-theme" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle dark or light mode">
+                        <button type="button" class="btn-icon btn-theme" id="themeToggle" title="Toggle dark/light mode"
+                            aria-label="Switch to dark mode" aria-pressed="false">
                             <svg class="icon-moon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
                                 <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
                             </svg>
-                            <svg class="icon-sun" viewBox="0 0 20 20" fill="currentColor" width="18" height="18"
-                                style="display:none" aria-hidden="true">
+                            <svg class="icon-sun" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
                                 <path fill-rule="evenodd"
                                     d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
                                     clip-rule="evenodd" />
@@ -72,9 +92,9 @@
                 </div>
             </div>
             <!-- Fetch Status Bar (Integrated into Header for accurate sticky offsets) -->
-            <div class="fetch-status-bar" id="fetchStatusBar" style="display:none">
+            <div class="fetch-status-bar is-hidden" id="fetchStatusBar" role="status" aria-live="polite">
                 <div class="fetch-status-inner">
-                    <div class="fetch-progress-track">
+                    <div class="fetch-progress-track" aria-hidden="true">
                         <div class="fetch-progress-fill" id="fetchProgressFill"></div>
                     </div>
                     <span id="fetchStatusText">Fetching data...</span>
@@ -83,13 +103,13 @@
         </header>
 
         <!-- Toast Notification -->
-        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-        <!-- Bookmarks Panel -->
-        <aside class="bookmarks-panel" id="bookmarksPanel" role="dialog" aria-modal="true" aria-labelledby="bookmarksTitle">
+        <!-- Bookmarks Drawer (Native Modal Dialog) -->
+        <dialog class="bookmarks-panel" id="bookmarksPanel" aria-labelledby="bookmarksTitle">
             <div class="bookmarks-header">
-                <h2 id="bookmarksTitle">📌 Bookmarked</h2>
-                <button class="btn-icon" id="closeBookmarks" aria-label="Close bookmarks panel">
+                <h2 id="bookmarksTitle">Bookmarked Venues</h2>
+                <button type="button" class="btn-icon" id="closeBookmarks" aria-label="Close bookmarks panel" autofocus>
                     <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
                         <path fill-rule="evenodd"
                             d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
@@ -100,78 +120,89 @@
             <div class="bookmarks-backup-bar">
                 <button class="btn-backup" id="exportBackupBtn" type="button">⬇ Export JSON</button>
                 <button class="btn-backup" id="importBackupBtn" type="button">⬆ Import JSON</button>
-                <input type="file" id="importBackupInput" accept="application/json" style="display:none">
+                <input type="file" id="importBackupInput" accept="application/json" class="sr-only" aria-label="Import bookmarks JSON backup">
             </div>
             <div class="bookmarks-list" id="bookmarksList">
-                <p class="bookmarks-empty">No bookmarks yet. Click the ★ icon on any conference row.</p>
+                <p class="bookmarks-empty">No bookmarks yet. Click the ☆ icon on any conference row.</p>
             </div>
-        </aside>
-        <div class="panel-overlay" id="panelOverlay"></div>
+        </dialog>
 
-        <!-- Stats Bar -->
-        <section class="stats-bar" id="statsBar">
-            <div class="stat-card">
-                <div class="stat-value" id="totalConferences">0</div>
-                <div class="stat-label">Conferences</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value" id="upcomingDeadlines">0</div>
-                <div class="stat-label">Upcoming Deadlines</div>
-            </div>
-            <div class="stat-card stat-card-urgent">
-                <span class="comic-burst" aria-hidden="true">ZAP!</span>
-                <div class="stat-value" id="urgentDeadlines">0</div>
-                <div class="stat-label">Due ≤ 30 Days</div>
-            </div>
-            <div class="stat-card stat-card-top">
-                <div class="stat-value" id="topTierCount">0</div>
-                <div class="stat-label">Top-Tier (A*)</div>
-            </div>
+        <!-- Stats Bar (Filtered View Summary) -->
+        <section class="stats-bar" id="statsBar" aria-label="Filtered conference summary">
+            <button type="button" class="stat-card" data-stat-action="all" title="Showing venues matching current filters">
+                <span class="stat-value" id="totalConferences">0</span>
+                <span class="stat-label">Matching Venues</span>
+            </button>
+            <button type="button" class="stat-card" data-stat-action="open" title="Filter to open or rolling venues">
+                <span class="stat-value" id="upcomingDeadlines">0</span>
+                <span class="stat-label">Open / Upcoming</span>
+            </button>
+            <button type="button" class="stat-card stat-card-urgent" data-stat-action="soon" title="Filter to deadlines due in 30 days or less">
+                <span class="comic-burst" aria-hidden="true">SOON!</span>
+                <span class="stat-value" id="urgentDeadlines">0</span>
+                <span class="stat-label">Due ≤ 30 Days</span>
+            </button>
+            <button type="button" class="stat-card stat-card-top" data-stat-action="top" title="Toggle Top-Tier (A*) filter">
+                <span class="stat-value" id="topTierCount">0</span>
+                <span class="stat-label">Top-Tier (A*)</span>
+            </button>
         </section>
 
-        <!-- Last Sync Info -->
+        <!-- Last Sync Info + Accessible Refresh -->
         <div class="sync-info" id="syncInfo">
-            <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12">
-                <path fill-rule="evenodd"
-                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
-                    clip-rule="evenodd" />
-            </svg>
-            <span id="lastSyncText">Syncing conference database automatically…</span>
+            <span class="sync-info-text">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true">
+                    <path fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                        clip-rule="evenodd" />
+                </svg>
+                <span id="lastSyncText">Syncing conference database automatically…</span>
+            </span>
+            <button type="button" class="btn-sync" id="fetchBtn" title="Manually refresh conference data">
+                <svg class="sync-icon" viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true">
+                    <path fill-rule="evenodd"
+                        d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
+                        clip-rule="evenodd" />
+                </svg>
+                <span class="fetch-label">Refresh data</span>
+            </button>
         </div>
 
         <!-- Main Content -->
-        <main class="main-content">
+        <main class="main-content" id="main-content" tabindex="-1">
             <div class="explorer-card">
                 <!-- Filter Section -->
                 <div class="filter-section">
                     <div class="filter-row filter-row-top">
                         <div class="search-wrapper">
-                            <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor">
+                            <label for="searchInput" class="sr-only">Search conferences, topics, locations, or notes</label>
+                            <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                 <path fill-rule="evenodd"
                                     d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
                                     clip-rule="evenodd" />
                             </svg>
-                            <input type="text" id="searchInput" class="search-input"
-                                placeholder="Search conferences, topics, locations...">
-                            <kbd class="search-kbd">⌘K</kbd>
+                            <input type="search" id="searchInput" class="search-input"
+                                placeholder="Search conferences, topics, locations, notes..." autocomplete="off">
+                            <kbd class="search-kbd" id="searchKbd" aria-hidden="true">⌘K</kbd>
                         </div>
-                        <button class="btn-filter-clear" id="clearFilters">
-                            <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+                        <button type="button" class="btn-filter-clear" id="clearFilters">
+                            <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true">
                                 <path fill-rule="evenodd"
                                     d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
                                     clip-rule="evenodd" />
                             </svg>
-                            <span>Clear Filters</span>
+                            <span>Reset Filters</span>
                         </button>
                     </div>
 
                     <div class="filter-row filter-row-bottom">
                         <div class="filter-group">
                             <select id="filterRank" class="filter-select" aria-label="Filter by CORE ranking">
-                                <option value="all">All CORE Ranks</option>
+                                <option value="all">All Ranks</option>
                                 <option value="A*">CORE A*</option>
                                 <option value="A">CORE A</option>
                                 <option value="B">CORE B</option>
+                                <option value="C">CORE C</option>
                                 <option value="Unranked">Unranked</option>
                             </select>
                             <select id="filterQuartile" class="filter-select" aria-label="Filter by Scimago Q-Level">
@@ -183,10 +214,10 @@
                             </select>
                             <select id="filterHIndex" class="filter-select" aria-label="Filter by H-Index">
                                 <option value="all">Any H-Index</option>
-                                <option value="100">H-Index > 100</option>
-                                <option value="50">H-Index > 50</option>
-                                <option value="20">H-Index > 20</option>
-                                <option value="18">H-Index > 18</option>
+                                <option value="100">H-Index &gt; 100</option>
+                                <option value="50">H-Index &gt; 50</option>
+                                <option value="20">H-Index &gt; 20</option>
+                                <option value="18">H-Index &gt; 18</option>
                             </select>
                             <select id="filterType" class="filter-select" aria-label="Filter by venue type">
                                 <option value="all">All Types</option>
@@ -195,94 +226,95 @@
                             </select>
                             <select id="filterTopic" class="filter-select" aria-label="Filter by topic">
                                 <option value="all">All Topics</option>
-                                <option value="AI/ML">AI / Machine Learning</option>
-                                <option value="Computer Vision">Computer Vision</option>
-                                <option value="NLP">Natural Language Processing</option>
-                                <option value="Data Mining">Data Mining / IR</option>
-                                <option value="Databases">Databases</option>
-                                <option value="Systems">Systems</option>
-                                <option value="Security">Security & Privacy</option>
-                                <option value="Robotics">Robotics</option>
-                                <option value="HCI">Human-Computer Interaction</option>
-                                <option value="Software Engineering">Software Engineering</option>
-                                <option value="Theory">Theory & Algorithms</option>
-                                <option value="Graphics">Graphics & Multimedia</option>
-                                <option value="Bioinformatics">Bioinformatics</option>
                             </select>
                             <select id="filterPlatform" class="filter-select" aria-label="Filter by submission platform">
                                 <option value="all">All Platforms</option>
-                                <option value="OpenReview">OpenReview</option>
-                                <option value="CMT3">CMT3</option>
-                                <option value="EasyChair">EasyChair</option>
-                                <option value="ARR">ARR (ACL Rolling Review)</option>
-                                <option value="HotCRP">HotCRP</option>
                             </select>
                             <select id="filterStatus" class="filter-select" aria-label="Filter by deadline status">
                                 <option value="all">All Status</option>
-                                <option value="open">Open (Active)</option>
+                                <option value="open">Open / Rolling</option>
                                 <option value="soon">Due ≤ 30 Days</option>
                                 <option value="closed">Closed</option>
                             </select>
+                            <div class="mobile-sort-wrap">
+                                <select id="mobileSortSelect" class="filter-select" aria-label="Sort conferences">
+                                    <option value="deadline:asc">Sort: Soonest</option>
+                                    <option value="deadline:desc">Sort: Latest</option>
+                                    <option value="quality:asc">Sort: Best Rank</option>
+                                    <option value="quality:desc">Sort: Lowest Rank</option>
+                                    <option value="name:asc">Sort: Name A–Z</option>
+                                    <option value="name:desc">Sort: Name Z–A</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="toggle-group">
                             <label class="toggle-label" title="Show CORE A*/A/B, Scimago Q1/Q2, H-Index > 18, and curated venues">
                                 <input type="checkbox" id="qualityOnly" checked>
-                                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                                <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
                                 <span>High Quality</span>
                             </label>
                             <label class="toggle-label">
                                 <input type="checkbox" id="hideClosed" checked>
-                                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                                <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
                                 <span>Hide Closed</span>
                             </label>
                             <label class="toggle-label">
                                 <input type="checkbox" id="topTierOnly">
-                                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                                <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
                                 <span>Top-Tier</span>
                             </label>
                             <label class="toggle-label">
                                 <input type="checkbox" id="bookmarkedOnly">
-                                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                                <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
                                 <span>Bookmarked</span>
                             </label>
                         </div>
                     </div>
                 </div>
 
-                <!-- Skeleton Loader (Inner) -->
-                <div class="skeleton-container" id="skeletonLoader" style="display:none; border:none; border-radius:0;">
-                    <div class="skeleton-row" style="--i:0"></div>
-                    <div class="skeleton-row" style="--i:1"></div>
-                    <div class="skeleton-row" style="--i:2"></div>
+                <!-- Skeleton Loader -->
+                <div class="skeleton-container is-hidden" id="skeletonLoader" aria-busy="true" aria-label="Loading conferences">
+                    <div class="skeleton-row"></div>
+                    <div class="skeleton-row"></div>
+                    <div class="skeleton-row"></div>
+                    <div class="skeleton-row"></div>
+                    <div class="skeleton-row"></div>
                 </div>
 
-                <div class="table-scroll" id="tableContainer">
+                <div class="table-scroll" id="tableContainer" tabindex="0" role="region" aria-label="Conferences and journals table">
                     <table class="conference-table" id="conferenceTable">
+                        <caption class="sr-only">Academic CS and AI conferences and journals with rankings, locations, submission deadlines, platforms, and actions</caption>
                         <thead id="tableHead">
                             <tr>
-                                <th style="width:40px"><span class="sr-only">Bookmark</span></th>
-                                <th class="th-sortable" data-sort="name" tabindex="0" role="button" aria-sort="none">
-                                    <span>Conference</span>
-                                    <svg class="sort-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                                        <path d="M8 1l4 5H4l4-5zm0 14l-4-5h8l-4 5z" />
-                                    </svg>
+                                <th scope="col" class="col-bookmark"><span class="sr-only">Bookmark</span></th>
+                                <th scope="col" class="th-sortable" data-sort="name" aria-sort="none">
+                                    <button type="button" class="th-sort-btn">
+                                        <span>Conference</span>
+                                        <svg class="sort-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                            <path d="M8 1l4 5H4l4-5zm0 14l-4-5h8l-4 5z" />
+                                        </svg>
+                                    </button>
                                 </th>
-                                <th class="th-sortable" data-sort="quality" tabindex="0" role="button" aria-sort="none">
-                                    <span>Quality Score</span>
-                                    <svg class="sort-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                                        <path d="M8 1l4 5H4l4-5zm0 14l-4-5h8l-4 5z" />
-                                    </svg>
+                                <th scope="col" class="th-sortable" data-sort="quality" aria-sort="none">
+                                    <button type="button" class="th-sort-btn">
+                                        <span>Quality Score</span>
+                                        <svg class="sort-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                            <path d="M8 1l4 5H4l4-5zm0 14l-4-5h8l-4 5z" />
+                                        </svg>
+                                    </button>
                                 </th>
-                                <th>Location &amp; Date</th>
-                                <th class="th-sortable" data-sort="deadline" tabindex="0" role="button" aria-sort="ascending">
-                                    <span>Submission Deadline</span>
-                                    <svg class="sort-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                                        <path d="M8 1l4 5H4l4-5zm0 14l-4-5h8l-4 5z" />
-                                    </svg>
+                                <th scope="col">Location &amp; Date</th>
+                                <th scope="col" class="th-sortable" data-sort="deadline" aria-sort="ascending">
+                                    <button type="button" class="th-sort-btn">
+                                        <span>Submission Deadline</span>
+                                        <svg class="sort-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                            <path d="M8 1l4 5H4l4-5zm0 14l-4-5h8l-4 5z" />
+                                        </svg>
+                                    </button>
                                 </th>
-                                <th>Platform</th>
-                                <th style="width:120px">Actions</th>
-                                <th class="td-notes" style="width:140px">Notes</th>
+                                <th scope="col">Platform</th>
+                                <th scope="col" class="col-actions">Actions</th>
+                                <th scope="col" class="th-notes col-notes">Notes</th>
                             </tr>
                         </thead>
                         <tbody id="conferenceBody">
@@ -291,9 +323,20 @@
                     </table>
                 </div>
 
+                <!-- Empty State (inside explorer card for visual continuity) -->
+                <div class="empty-state is-hidden" id="emptyState" role="status" aria-live="polite">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="64" aria-hidden="true">
+                        <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" />
+                        <path d="M22 32h20M32 22v20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                    </svg>
+                    <h3>No venues match your filters</h3>
+                    <p>Try loosening your search, turning off Hide Closed, or resetting all filters.</p>
+                    <button type="button" class="btn-primary empty-reset-btn" id="resetFilters">Reset to Defaults</button>
+                </div>
+
                 <!-- Pagination Controls -->
-                <div class="pagination" id="paginationControls" style="display:none;">
-                    <button class="page-btn" id="prevPageBtn" disabled>
+                <nav class="pagination is-hidden" id="paginationControls" aria-label="Table pagination">
+                    <button type="button" class="page-btn" id="prevPageBtn" disabled>
                         <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true">
                             <path fill-rule="evenodd"
                                 d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
@@ -302,7 +345,7 @@
                         Previous
                     </button>
                     <div class="pagination-center">
-                        <span class="results-range" id="resultsRange">Showing 0 results</span>
+                        <span class="results-range" id="resultsRange" aria-live="polite">Showing 0 results</span>
                         <span class="page-info" id="pageInfo">Page 1 of 1</span>
                         <select id="pageSizeSelect" class="page-size-select" aria-label="Items per page">
                             <option value="20" selected>20 / page</option>
@@ -311,7 +354,7 @@
                             <option value="all">All</option>
                         </select>
                     </div>
-                    <button class="page-btn" id="nextPageBtn" disabled>
+                    <button type="button" class="page-btn" id="nextPageBtn" disabled>
                         Next
                         <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true">
                             <path fill-rule="evenodd"
@@ -319,26 +362,19 @@
                                 clip-rule="evenodd" />
                         </svg>
                     </button>
-                </div>
-            </div>
-            <div class="empty-state" id="emptyState" style="display:none;">
-                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="64" aria-hidden="true">
-                    <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" />
-                    <path d="M22 32h20M32 22v20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-                <h3>No conferences found</h3>
-                <p>Try adjusting your search or filters to see more results.</p>
-                <button class="btn-primary" id="resetFilters" style="margin-top: 16px;">Reset All Filters</button>
+                </nav>
             </div>
         </main>
 
         <!-- Legend / Footer -->
         <footer class="footer">
             <div class="footer-inner">
-                <div class="legend">
-                    <span class="legend-item"><span class="legend-dot legend-dot-top"></span> Top-Tier (A*)</span>
-                    <span class="legend-item"><span class="legend-dot legend-dot-high"></span> High-Rank (A / Q1)</span>
+                <div class="legend" aria-label="Status and ranking legend">
+                    <span class="legend-item"><span class="legend-dot legend-dot-top" aria-hidden="true"></span> Top-Tier (A*)</span>
+                    <span class="legend-item"><span class="legend-dot legend-dot-high" aria-hidden="true"></span> High-Rank (A / Q1)</span>
+                    <span class="legend-item"><span class="badge-rolling-sm">ROLLING</span> Open Submissions</span>
                     <span class="legend-item"><span class="badge-extended-sm">EXTENDED</span> Extended Deadline</span>
+                    <span class="legend-item"><span class="badge-soon-sm">SOON</span> 15–30 days</span>
                     <span class="legend-item"><span class="badge-urgent-sm">URGENT</span> ≤ 14 days</span>
                 </div>
                 <div class="footer-bottom">
@@ -369,12 +405,9 @@
                     </div>
                 </div>
                 <p class="footer-note">
-                    Data fetched from WikiCFP, ccfddl, CORE Rankings, and official conference websites.
-                    Last synced: <span id="lastUpdated">Never</span>
-                    &middot;
-                    <button type="button" class="footer-sync-btn" id="fetchBtn" title="Manually refresh conference data">
-                        <span class="fetch-label">Refresh data</span>
-                    </button>
+                    Data fetched from ccfddl, WikiCFP, CORE Rankings, and official conference websites.
+                    Deadlines display their venue timezone (default AoE / UTC-12).
+                    Last synced: <span id="lastUpdated">Never</span>.
                 </p>
             </div>
         </footer>

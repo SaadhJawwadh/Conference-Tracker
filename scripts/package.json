@@ -1,6 +1,16 @@
 {
+  "name": "conference-tracker-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch": "node fetch-data.js",
+    "validate": "node validate-data.js"
+  },
   "dependencies": {
     "fast-xml-parser": "^5.4.1",
-    "node-fetch": "^2.7.0"
+    "js-yaml": "^5.6.1"
   }
 }

@@ -1,92 +1,722 @@
 {
-    "NEURIPS": { "rank": "A*", "hIndex": 278, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "OpenReview" },
-    "NIPS": { "rank": "A*", "hIndex": 278, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "OpenReview" },
-    "ICML": { "rank": "A*", "hIndex": 245, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "OpenReview" },
-    "ICLR": { "rank": "A*", "hIndex": 210, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "OpenReview" },
-    "AAAI": { "rank": "A*", "hIndex": 180, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "OpenReview" },
-    "IJCAI": { "rank": "A*", "hIndex": 140, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "OpenReview" },
-    "AISTATS": { "rank": "A", "hIndex": 92, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "OpenReview" },
-    "UAI": { "rank": "A", "hIndex": 85, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "OpenReview" },
-    "COLT": { "rank": "A*", "hIndex": 88, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "OpenReview" },
-    "ECML": { "rank": "A", "hIndex": 64, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "CMT3" },
-    "ECMLPKDD": { "rank": "A", "hIndex": 64, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "CMT3" },
-    "ACML": { "rank": "B", "hIndex": 28, "scimagoQ": "Q2", "topic": "AI/ML", "platform": "OpenReview" },
-    "CVPR": { "rank": "A*", "hIndex": 312, "scimagoQ": "Q1", "topic": "Computer Vision", "platform": "CMT3" },
-    "ICCV": { "rank": "A*", "hIndex": 191, "scimagoQ": "Q1", "topic": "Computer Vision", "platform": "CMT3" },
-    "ECCV": { "rank": "A*", "hIndex": 157, "scimagoQ": "Q1", "topic": "Computer Vision", "platform": "OpenReview" },
-    "WACV": { "rank": "A", "hIndex": 74, "scimagoQ": "Q1", "topic": "Computer Vision", "platform": "CMT3" },
-    "BMVC": { "rank": "A", "hIndex": 68, "scimagoQ": "Q1", "topic": "Computer Vision", "platform": "CMT3" },
-    "ACCV": { "rank": "B", "hIndex": 42, "scimagoQ": "Q2", "topic": "Computer Vision", "platform": "CMT3" },
-    "ACL": { "rank": "A*", "hIndex": 157, "scimagoQ": "Q1", "topic": "NLP", "platform": "ARR" },
-    "EMNLP": { "rank": "A*", "hIndex": 122, "scimagoQ": "Q1", "topic": "NLP", "platform": "ARR" },
-    "NAACL": { "rank": "A", "hIndex": 98, "scimagoQ": "Q1", "topic": "NLP", "platform": "ARR" },
-    "EACL": { "rank": "A", "hIndex": 65, "scimagoQ": "Q1", "topic": "NLP", "platform": "ARR" },
-    "COLING": { "rank": "A", "hIndex": 78, "scimagoQ": "Q1", "topic": "NLP", "platform": "EasyChair" },
-    "COLM": { "rank": "A", "hIndex": 45, "scimagoQ": "Q1", "topic": "NLP", "platform": "OpenReview" },
-    "KDD": { "rank": "A*", "hIndex": 152, "scimagoQ": "Q1", "topic": "Data Mining", "platform": "CMT3" },
-    "SIGIR": { "rank": "A*", "hIndex": 98, "scimagoQ": "Q1", "topic": "Data Mining", "platform": "OpenReview" },
-    "WSDM": { "rank": "A*", "hIndex": 82, "scimagoQ": "Q1", "topic": "Data Mining", "platform": "CMT3" },
-    "WWW": { "rank": "A*", "hIndex": 110, "scimagoQ": "Q1", "topic": "Data Mining", "platform": "OpenReview" },
-    "THEWEBCONF": { "rank": "A*", "hIndex": 110, "scimagoQ": "Q1", "topic": "Data Mining", "platform": "OpenReview" },
-    "CIKM": { "rank": "A", "hIndex": 85, "scimagoQ": "Q1", "topic": "Data Mining", "platform": "CMT3" },
-    "ICDM": { "rank": "A", "hIndex": 76, "scimagoQ": "Q1", "topic": "Data Mining", "platform": "EasyChair" },
-    "SDM": { "rank": "A", "hIndex": 58, "scimagoQ": "Q1", "topic": "Data Mining", "platform": "EasyChair" },
-    "RECSYS": { "rank": "A", "hIndex": 68, "scimagoQ": "Q1", "topic": "Data Mining", "platform": "EasyChair" },
-    "SIGMOD": { "rank": "A*", "hIndex": 120, "scimagoQ": "Q1", "topic": "Databases", "platform": "CMT3" },
-    "VLDB": { "rank": "A*", "hIndex": 108, "scimagoQ": "Q1", "topic": "Databases", "platform": "CMT3" },
-    "ICDE": { "rank": "A*", "hIndex": 94, "scimagoQ": "Q1", "topic": "Databases", "platform": "CMT3" },
-    "PODS": { "rank": "A*", "hIndex": 52, "scimagoQ": "Q1", "topic": "Databases", "platform": "EasyChair" },
-    "EDBT": { "rank": "A", "hIndex": 48, "scimagoQ": "Q1", "topic": "Databases", "platform": "CMT3" },
-    "OSDI": { "rank": "A*", "hIndex": 95, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "SOSP": { "rank": "A*", "hIndex": 75, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "NSDI": { "rank": "A*", "hIndex": 88, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "ASPLOS": { "rank": "A*", "hIndex": 91, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "ISCA": { "rank": "A*", "hIndex": 97, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "MICRO": { "rank": "A*", "hIndex": 86, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "EUROSYS": { "rank": "A", "hIndex": 72, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "USENIX ATC": { "rank": "A", "hIndex": 74, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "ATC": { "rank": "A", "hIndex": 74, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "SOCC": { "rank": "A", "hIndex": 62, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "SIGCOMM": { "rank": "A*", "hIndex": 112, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "INFOCOM": { "rank": "A*", "hIndex": 124, "scimagoQ": "Q1", "topic": "Systems", "platform": "EDAS" },
-    "MOBICOM": { "rank": "A*", "hIndex": 84, "scimagoQ": "Q1", "topic": "Systems", "platform": "HotCRP" },
-    "CCS": { "rank": "A*", "hIndex": 135, "scimagoQ": "Q1", "topic": "Security", "platform": "HotCRP" },
-    "SP": { "rank": "A*", "hIndex": 142, "scimagoQ": "Q1", "topic": "Security", "platform": "HotCRP" },
-    "USENIX SECURITY": { "rank": "A*", "hIndex": 128, "scimagoQ": "Q1", "topic": "Security", "platform": "HotCRP" },
-    "NDSS": { "rank": "A*", "hIndex": 96, "scimagoQ": "Q1", "topic": "Security", "platform": "HotCRP" },
-    "CRYPTO": { "rank": "A*", "hIndex": 98, "scimagoQ": "Q1", "topic": "Security", "platform": "EasyChair" },
-    "EUROCRYPT": { "rank": "A*", "hIndex": 92, "scimagoQ": "Q1", "topic": "Security", "platform": "EasyChair" },
-    "ESORICS": { "rank": "A", "hIndex": 55, "scimagoQ": "Q1", "topic": "Security", "platform": "EasyChair" },
-    "ICRA": { "rank": "A*", "hIndex": 145, "scimagoQ": "Q1", "topic": "Robotics", "platform": "Papercept" },
-    "IROS": { "rank": "A", "hIndex": 115, "scimagoQ": "Q1", "topic": "Robotics", "platform": "Papercept" },
-    "RSS": { "rank": "A*", "hIndex": 78, "scimagoQ": "Q1", "topic": "Robotics", "platform": "OpenReview" },
-    "CORL": { "rank": "A", "hIndex": 64, "scimagoQ": "Q1", "topic": "Robotics", "platform": "OpenReview" },
-    "CHI": { "rank": "A*", "hIndex": 132, "scimagoQ": "Q1", "topic": "HCI", "platform": "PCS" },
-    "UIST": { "rank": "A*", "hIndex": 76, "scimagoQ": "Q1", "topic": "HCI", "platform": "PCS" },
-    "CSCW": { "rank": "A", "hIndex": 72, "scimagoQ": "Q1", "topic": "HCI", "platform": "PCS" },
-    "ICSE": { "rank": "A*", "hIndex": 118, "scimagoQ": "Q1", "topic": "Software Engineering", "platform": "HotCRP" },
-    "FSE": { "rank": "A*", "hIndex": 95, "scimagoQ": "Q1", "topic": "Software Engineering", "platform": "HotCRP" },
-    "ASE": { "rank": "A*", "hIndex": 82, "scimagoQ": "Q1", "topic": "Software Engineering", "platform": "HotCRP" },
-    "ISSTA": { "rank": "A", "hIndex": 64, "scimagoQ": "Q1", "topic": "Software Engineering", "platform": "HotCRP" },
-    "STOC": { "rank": "A*", "hIndex": 89, "scimagoQ": "Q1", "topic": "Theory", "platform": "HotCRP" },
-    "FOCS": { "rank": "A*", "hIndex": 85, "scimagoQ": "Q1", "topic": "Theory", "platform": "HotCRP" },
-    "SODA": { "rank": "A*", "hIndex": 78, "scimagoQ": "Q1", "topic": "Theory", "platform": "HotCRP" },
-    "ICALP": { "rank": "A", "hIndex": 54, "scimagoQ": "Q1", "topic": "Theory", "platform": "EasyChair" },
-    "SIGGRAPH": { "rank": "A*", "hIndex": 112, "scimagoQ": "Q1", "topic": "Graphics", "platform": "PCS" },
-    "SIGGRAPH ASIA": { "rank": "A", "hIndex": 74, "scimagoQ": "Q1", "topic": "Graphics", "platform": "PCS" },
-    "ACMMM": { "rank": "A*", "hIndex": 88, "scimagoQ": "Q1", "topic": "Graphics", "platform": "OpenReview" },
-    "MM": { "rank": "A*", "hIndex": 88, "scimagoQ": "Q1", "topic": "Graphics", "platform": "OpenReview" },
-    "ISMB": { "rank": "A*", "hIndex": 74, "scimagoQ": "Q1", "topic": "Bioinformatics", "platform": "EasyChair" },
-    "RECOMB": { "rank": "A", "hIndex": 58, "scimagoQ": "Q1", "topic": "Bioinformatics", "platform": "EasyChair" },
-    "TPAMI": { "rank": "A*", "hIndex": 405, "scimagoQ": "Q1", "topic": "Computer Vision", "platform": "ScholarOne", "type": "journal" },
-    "IJCV": { "rank": "A*", "hIndex": 215, "scimagoQ": "Q1", "topic": "Computer Vision", "platform": "Editorial Manager", "type": "journal" },
-    "JMLR": { "rank": "A*", "hIndex": 265, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "JMLR Submissions", "type": "journal" },
-    "TMLR": { "rank": "A", "hIndex": 42, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "OpenReview", "type": "journal" },
-    "AIJ": { "rank": "A*", "hIndex": 195, "scimagoQ": "Q1", "topic": "AI/ML", "platform": "Editorial Manager", "type": "journal" },
-    "TACL": { "rank": "A*", "hIndex": 86, "scimagoQ": "Q1", "topic": "NLP", "platform": "ARR", "type": "journal" },
-    "TKDE": { "rank": "A*", "hIndex": 182, "scimagoQ": "Q1", "topic": "Databases", "platform": "ScholarOne", "type": "journal" },
-    "TDSC": { "rank": "A", "hIndex": 104, "scimagoQ": "Q1", "topic": "Security", "platform": "ScholarOne", "type": "journal" },
-    "TIFS": { "rank": "A", "hIndex": 156, "scimagoQ": "Q1", "topic": "Security", "platform": "ScholarOne", "type": "journal" },
-    "TSE": { "rank": "A*", "hIndex": 168, "scimagoQ": "Q1", "topic": "Software Engineering", "platform": "ScholarOne", "type": "journal" },
-    "TOSEM": { "rank": "A*", "hIndex": 96, "scimagoQ": "Q1", "topic": "Software Engineering", "platform": "ScholarOne", "type": "journal" }
+  "NEURIPS": {
+    "rank": "A*",
+    "hIndex": 278,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "NIPS": {
+    "rank": "A*",
+    "hIndex": 278,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "ICML": {
+    "rank": "A*",
+    "hIndex": 245,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "ICLR": {
+    "rank": "A*",
+    "hIndex": 210,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "AAAI": {
+    "rank": "A*",
+    "hIndex": 180,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "IJCAI": {
+    "rank": "A*",
+    "hIndex": 140,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "AISTATS": {
+    "rank": "A",
+    "hIndex": 92,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "UAI": {
+    "rank": "A",
+    "hIndex": 85,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "COLT": {
+    "rank": "A*",
+    "hIndex": 88,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "ECML": {
+    "rank": "A",
+    "hIndex": 64,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "ECMLPKDD": {
+    "rank": "A",
+    "hIndex": 64,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "ACML": {
+    "rank": "B",
+    "hIndex": 28,
+    "scimagoQ": "Q2",
+    "topic": "AI/ML",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "CVPR": {
+    "rank": "A*",
+    "hIndex": 312,
+    "scimagoQ": "Q1",
+    "topic": "Computer Vision",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "ICCV": {
+    "rank": "A*",
+    "hIndex": 191,
+    "scimagoQ": "Q1",
+    "topic": "Computer Vision",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "ECCV": {
+    "rank": "A*",
+    "hIndex": 157,
+    "scimagoQ": "Q1",
+    "topic": "Computer Vision",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "WACV": {
+    "rank": "A",
+    "hIndex": 74,
+    "scimagoQ": "Q1",
+    "topic": "Computer Vision",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "BMVC": {
+    "rank": "A",
+    "hIndex": 68,
+    "scimagoQ": "Q1",
+    "topic": "Computer Vision",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "ACCV": {
+    "rank": "B",
+    "hIndex": 42,
+    "scimagoQ": "Q2",
+    "topic": "Computer Vision",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "ACL": {
+    "rank": "A*",
+    "hIndex": 157,
+    "scimagoQ": "Q1",
+    "topic": "NLP",
+    "platform": "ARR",
+    "type": "conference"
+  },
+  "EMNLP": {
+    "rank": "A*",
+    "hIndex": 122,
+    "scimagoQ": "Q1",
+    "topic": "NLP",
+    "platform": "ARR",
+    "type": "conference"
+  },
+  "NAACL": {
+    "rank": "A",
+    "hIndex": 98,
+    "scimagoQ": "Q1",
+    "topic": "NLP",
+    "platform": "ARR",
+    "type": "conference"
+  },
+  "EACL": {
+    "rank": "A",
+    "hIndex": 65,
+    "scimagoQ": "Q1",
+    "topic": "NLP",
+    "platform": "ARR",
+    "type": "conference"
+  },
+  "COLING": {
+    "rank": "A",
+    "hIndex": 78,
+    "scimagoQ": "Q1",
+    "topic": "NLP",
+    "platform": "EasyChair",
+    "type": "conference"
+  },
+  "COLM": {
+    "rank": "A",
+    "hIndex": 45,
+    "scimagoQ": "Q1",
+    "topic": "NLP",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "KDD": {
+    "rank": "A*",
+    "hIndex": 152,
+    "scimagoQ": "Q1",
+    "topic": "Data Mining",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "SIGIR": {
+    "rank": "A*",
+    "hIndex": 98,
+    "scimagoQ": "Q1",
+    "topic": "Data Mining",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "WSDM": {
+    "rank": "A*",
+    "hIndex": 82,
+    "scimagoQ": "Q1",
+    "topic": "Data Mining",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "WWW": {
+    "rank": "A*",
+    "hIndex": 110,
+    "scimagoQ": "Q1",
+    "topic": "Data Mining",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "THEWEBCONF": {
+    "rank": "A*",
+    "hIndex": 110,
+    "scimagoQ": "Q1",
+    "topic": "Data Mining",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "CIKM": {
+    "rank": "A",
+    "hIndex": 85,
+    "scimagoQ": "Q1",
+    "topic": "Data Mining",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "ICDM": {
+    "rank": "A",
+    "hIndex": 76,
+    "scimagoQ": "Q1",
+    "topic": "Data Mining",
+    "platform": "EasyChair",
+    "type": "conference"
+  },
+  "SDM": {
+    "rank": "A",
+    "hIndex": 58,
+    "scimagoQ": "Q1",
+    "topic": "Data Mining",
+    "platform": "EasyChair",
+    "type": "conference"
+  },
+  "RECSYS": {
+    "rank": "A",
+    "hIndex": 68,
+    "scimagoQ": "Q1",
+    "topic": "Data Mining",
+    "platform": "EasyChair",
+    "type": "conference"
+  },
+  "SIGMOD": {
+    "rank": "A*",
+    "hIndex": 120,
+    "scimagoQ": "Q1",
+    "topic": "Databases",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "VLDB": {
+    "rank": "A*",
+    "hIndex": 108,
+    "scimagoQ": "Q1",
+    "topic": "Databases",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "ICDE": {
+    "rank": "A*",
+    "hIndex": 94,
+    "scimagoQ": "Q1",
+    "topic": "Databases",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "PODS": {
+    "rank": "A*",
+    "hIndex": 52,
+    "scimagoQ": "Q1",
+    "topic": "Databases",
+    "platform": "EasyChair",
+    "type": "conference"
+  },
+  "EDBT": {
+    "rank": "A",
+    "hIndex": 48,
+    "scimagoQ": "Q1",
+    "topic": "Databases",
+    "platform": "CMT3",
+    "type": "conference"
+  },
+  "OSDI": {
+    "rank": "A*",
+    "hIndex": 95,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "SOSP": {
+    "rank": "A*",
+    "hIndex": 75,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "NSDI": {
+    "rank": "A*",
+    "hIndex": 88,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "ASPLOS": {
+    "rank": "A*",
+    "hIndex": 91,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "ISCA": {
+    "rank": "A*",
+    "hIndex": 97,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "MICRO": {
+    "rank": "A*",
+    "hIndex": 86,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "EUROSYS": {
+    "rank": "A",
+    "hIndex": 72,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "USENIX ATC": {
+    "rank": "A",
+    "hIndex": 74,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "ATC": {
+    "rank": "A",
+    "hIndex": 74,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "SOCC": {
+    "rank": "A",
+    "hIndex": 62,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "SIGCOMM": {
+    "rank": "A*",
+    "hIndex": 112,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "INFOCOM": {
+    "rank": "A*",
+    "hIndex": 124,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "EDAS",
+    "type": "conference"
+  },
+  "MOBICOM": {
+    "rank": "A*",
+    "hIndex": 84,
+    "scimagoQ": "Q1",
+    "topic": "Systems",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "CCS": {
+    "rank": "A*",
+    "hIndex": 135,
+    "scimagoQ": "Q1",
+    "topic": "Security",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "SP": {
+    "rank": "A*",
+    "hIndex": 142,
+    "scimagoQ": "Q1",
+    "topic": "Security",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "USENIX SECURITY": {
+    "rank": "A*",
+    "hIndex": 128,
+    "scimagoQ": "Q1",
+    "topic": "Security",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "NDSS": {
+    "rank": "A*",
+    "hIndex": 96,
+    "scimagoQ": "Q1",
+    "topic": "Security",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "CRYPTO": {
+    "rank": "A*",
+    "hIndex": 98,
+    "scimagoQ": "Q1",
+    "topic": "Security",
+    "platform": "EasyChair",
+    "type": "conference"
+  },
+  "EUROCRYPT": {
+    "rank": "A*",
+    "hIndex": 92,
+    "scimagoQ": "Q1",
+    "topic": "Security",
+    "platform": "EasyChair",
+    "type": "conference"
+  },
+  "ESORICS": {
+    "rank": "A",
+    "hIndex": 55,
+    "scimagoQ": "Q1",
+    "topic": "Security",
+    "platform": "EasyChair",
+    "type": "conference"
+  },
+  "ICRA": {
+    "rank": "A*",
+    "hIndex": 145,
+    "scimagoQ": "Q1",
+    "topic": "Robotics",
+    "platform": "Papercept",
+    "type": "conference"
+  },
+  "IROS": {
+    "rank": "A",
+    "hIndex": 115,
+    "scimagoQ": "Q1",
+    "topic": "Robotics",
+    "platform": "Papercept",
+    "type": "conference"
+  },
+  "RSS": {
+    "rank": "A*",
+    "hIndex": 78,
+    "scimagoQ": "Q1",
+    "topic": "Robotics",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "CORL": {
+    "rank": "A",
+    "hIndex": 64,
+    "scimagoQ": "Q1",
+    "topic": "Robotics",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "CHI": {
+    "rank": "A*",
+    "hIndex": 132,
+    "scimagoQ": "Q1",
+    "topic": "HCI",
+    "platform": "PCS",
+    "type": "conference"
+  },
+  "UIST": {
+    "rank": "A*",
+    "hIndex": 76,
+    "scimagoQ": "Q1",
+    "topic": "HCI",
+    "platform": "PCS",
+    "type": "conference"
+  },
+  "CSCW": {
+    "rank": "A",
+    "hIndex": 72,
+    "scimagoQ": "Q1",
+    "topic": "HCI",
+    "platform": "PCS",
+    "type": "conference"
+  },
+  "ICSE": {
+    "rank": "A*",
+    "hIndex": 118,
+    "scimagoQ": "Q1",
+    "topic": "Software Engineering",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "FSE": {
+    "rank": "A*",
+    "hIndex": 95,
+    "scimagoQ": "Q1",
+    "topic": "Software Engineering",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "ASE": {
+    "rank": "A*",
+    "hIndex": 82,
+    "scimagoQ": "Q1",
+    "topic": "Software Engineering",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "ISSTA": {
+    "rank": "A",
+    "hIndex": 64,
+    "scimagoQ": "Q1",
+    "topic": "Software Engineering",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "STOC": {
+    "rank": "A*",
+    "hIndex": 89,
+    "scimagoQ": "Q1",
+    "topic": "Theory",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "FOCS": {
+    "rank": "A*",
+    "hIndex": 85,
+    "scimagoQ": "Q1",
+    "topic": "Theory",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "SODA": {
+    "rank": "A*",
+    "hIndex": 78,
+    "scimagoQ": "Q1",
+    "topic": "Theory",
+    "platform": "HotCRP",
+    "type": "conference"
+  },
+  "ICALP": {
+    "rank": "A",
+    "hIndex": 54,
+    "scimagoQ": "Q1",
+    "topic": "Theory",
+    "platform": "EasyChair",
+    "type": "conference"
+  },
+  "SIGGRAPH": {
+    "rank": "A*",
+    "hIndex": 112,
+    "scimagoQ": "Q1",
+    "topic": "Graphics",
+    "platform": "PCS",
+    "type": "conference"
+  },
+  "SIGGRAPH ASIA": {
+    "rank": "A",
+    "hIndex": 74,
+    "scimagoQ": "Q1",
+    "topic": "Graphics",
+    "platform": "PCS",
+    "type": "conference"
+  },
+  "ACMMM": {
+    "rank": "A*",
+    "hIndex": 88,
+    "scimagoQ": "Q1",
+    "topic": "Graphics",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "MM": {
+    "rank": "A*",
+    "hIndex": 88,
+    "scimagoQ": "Q1",
+    "topic": "Graphics",
+    "platform": "OpenReview",
+    "type": "conference"
+  },
+  "ISMB": {
+    "rank": "A*",
+    "hIndex": 74,
+    "scimagoQ": "Q1",
+    "topic": "Bioinformatics",
+    "platform": "EasyChair",
+    "type": "conference"
+  },
+  "RECOMB": {
+    "rank": "A",
+    "hIndex": 58,
+    "scimagoQ": "Q1",
+    "topic": "Bioinformatics",
+    "platform": "EasyChair",
+    "type": "conference"
+  },
+  "TPAMI": {
+    "rank": "A*",
+    "hIndex": 405,
+    "scimagoQ": "Q1",
+    "topic": "Computer Vision",
+    "platform": "ScholarOne",
+    "type": "journal"
+  },
+  "IJCV": {
+    "rank": "A*",
+    "hIndex": 215,
+    "scimagoQ": "Q1",
+    "topic": "Computer Vision",
+    "platform": "Editorial Manager",
+    "type": "journal"
+  },
+  "JMLR": {
+    "rank": "A*",
+    "hIndex": 265,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "JMLR Submissions",
+    "type": "journal"
+  },
+  "TMLR": {
+    "rank": "A",
+    "hIndex": 42,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "OpenReview",
+    "type": "journal"
+  },
+  "AIJ": {
+    "rank": "A*",
+    "hIndex": 195,
+    "scimagoQ": "Q1",
+    "topic": "AI/ML",
+    "platform": "Editorial Manager",
+    "type": "journal"
+  },
+  "TACL": {
+    "rank": "A*",
+    "hIndex": 86,
+    "scimagoQ": "Q1",
+    "topic": "NLP",
+    "platform": "ARR",
+    "type": "journal"
+  },
+  "TKDE": {
+    "rank": "A*",
+    "hIndex": 182,
+    "scimagoQ": "Q1",
+    "topic": "Databases",
+    "platform": "ScholarOne",
+    "type": "journal"
+  },
+  "TDSC": {
+    "rank": "A",
+    "hIndex": 104,
+    "scimagoQ": "Q1",
+    "topic": "Security",
+    "platform": "ScholarOne",
+    "type": "journal"
+  },
+  "TIFS": {
+    "rank": "A",
+    "hIndex": 156,
+    "scimagoQ": "Q1",
+    "topic": "Security",
+    "platform": "ScholarOne",
+    "type": "journal"
+  },
+  "TSE": {
+    "rank": "A*",
+    "hIndex": 168,
+    "scimagoQ": "Q1",
+    "topic": "Software Engineering",
+    "platform": "ScholarOne",
+    "type": "journal"
+  },
+  "TOSEM": {
+    "rank": "A*",
+    "hIndex": 96,
+    "scimagoQ": "Q1",
+    "topic": "Software Engineering",
+    "platform": "ScholarOne",
+    "type": "journal"
+  }
 }

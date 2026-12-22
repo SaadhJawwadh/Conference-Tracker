@@ -1,0 +1,24 @@
+{
+  "name": "Publication Scout — CS & AI Conference Tracker",
+  "short_name": "Pub Scout",
+  "description": "Track upcoming Computer Science and AI academic conferences and journals with quality rankings, deadlines, and submission links.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffdf2",
+  "theme_color": "#fffdf2",
+  "icons": [
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
