@@ -74,6 +74,6 @@ jobs:
     with:
       ref: ${{ needs.fetch-data.outputs.commit_sha }}
     permissions:
-      contents: read
+      contents: write # required because GitHub validates deploy.yml's release job permissions statically
       pages: write
       id-token: write
